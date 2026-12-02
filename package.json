@@ -1,0 +1,19 @@
+{
+  "name": "checkout-receitas",
+  "version": "1.0.0",
+  "description": "Checkout custom com Stripe — 500 Receitas Anti-inflamatórias + bónus",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "stripe": "^14.25.0",
+    "dotenv": "^16.4.5",
+    "resend": "^3.5.0"
+  }
+}

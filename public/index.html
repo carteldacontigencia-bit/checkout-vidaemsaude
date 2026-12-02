@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <meta name="theme-color" content="#1f7355" />
+    <title>Finalizar compra — 500 Receitas Anti-inflamatórias</title>
+    <!-- Checkout próprio -->
+    
+    <script src="/pixel.js?market=pt"></script>
+    <link rel="preconnect" href="https://js.stripe.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    
+    <script src="https://js.stripe.com/v3/"></script>
+  </head>
+  <body data-market="pt">
+    <!-- ============ BARRA DE OFERTA (último dia — data dinâmica) ============ -->
+    <div class="offer-bar" id="offer-bar" hidden></div>
+    <!-- ============ BARRA SUPERIOR (urgência + exclusividade) ============ -->
+    <div class="urgency-bar">
+      <span class="ub-timer">⏳ <span data-i18n="endsIn">Termina em</span> <strong id="countdown">15:00</strong></span>
+      <span class="ub-flag" data-i18n="exclusiveFlag">🇵🇹 Exclusivo para Portugal</span>
+    </div>
+
+    <main class="page">
+      <!-- ============ BANNER (opcional, no topo) ============ -->
+      <img class="checkout-banner" id="checkout-banner" alt="" hidden />
+
+      <!-- ============ OFERTA (compacto) ============ -->
+      <section class="card offer-card">
+        <div class="offer-head">
+          <div class="hero-thumb" id="product-thumb">🥗</div>
+          <div class="offer-headinfo">
+            <h1 id="product-name" data-i18n="loading">A carregar…</h1>
+            <div class="social-proof">
+              <span class="stars" id="rating">★★★★★</span>
+              <span id="social-text">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-left">
+            <span class="price-old" id="product-original-price"></span>
+            <span class="discount-badge" id="discount-badge"></span>
+          </div>
+          <span class="price-big" id="product-price">—</span>
+        </div>
+        <p class="price-note" data-i18n="priceNote">✔ Pagamento único · Acesso vitalício</p>
+      </section>
+
+      <!-- ============ DADOS ============ -->
+      <section class="card">
+        <h2 class="section-title" data-i18n="yourDataTitle">Preenche os teus dados</h2>
+        <form id="customer-form" novalidate>
+          <label class="field">
+            <span data-i18n="nameLabel">Nome completo</span>
+            <input type="text" id="name" name="name" autocomplete="name"
+                   placeholder="O teu nome" data-i18n-ph="namePlaceholder" required />
+          </label>
+          <label class="field">
+            <span data-i18n="emailLabel">O teu melhor e-mail</span>
+            <input type="email" id="email" name="email" autocomplete="email"
+                   placeholder="exemplo@email.com" data-i18n-ph="emailPlaceholder" required />
+            <small class="hint" data-i18n="emailHint">É para aqui que enviamos o teu acesso.</small>
+          </label>
+          <label class="field"><span data-i18n="phoneLabel">Telemóvel</span><div class="phone-group"><select class="phone-prefix phone-cc" id="phone-cc" aria-label="Indicativo do país"></select><input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel-national" placeholder="912 345 678" data-i18n-ph="phonePlaceholder" required /></div></label>
+        </form>
+      </section>
+
+      <!-- ============ ORDERBUMPS ============ -->
+      <section class="card" id="bumps-card">
+        <h2 class="section-title">🎁 <span id="bumps-count">Junta e poupa</span></h2>
+        <p class="section-sub" data-i18n="bumpsSub">Adiciona ao teu pedido com desconto — só nesta página.</p>
+        <div id="orderbumps"><!-- via JS --></div>
+      </section>
+
+      <!-- ============ PAGAMENTO ============ -->
+      <section class="card">
+        <h2 class="section-title" data-i18n="paymentTitle">Como preferes pagar?</h2>
+        <div class="mbway-highlight" id="mbway-highlight">
+          <span class="mbway-ico">🇵🇹</span>
+          <div>
+            <strong id="mbway-headline">Paga com MB WAY e poupa mais 5%</strong>
+            <span id="mbway-subline">+ recebes uma 🎁 oferta surpresa. Pagas em segundos no telemóvel.</span>
+          </div>
+        </div>
+        <div id="payment-element"></div>
+
+        <!-- Opção Multibanco própria (fora do Payment Element, para não abrir
+             o modal da Stripe — mostramos os dados na nossa página). -->
+        <button type="button" id="mb-option" class="pay-alt" hidden>
+          <span class="pay-alt-radio" aria-hidden="true"></span>
+          <span class="pay-alt-mb" aria-hidden="true">MB</span>
+          <span class="pay-alt-label">Multibanco</span>
+        </button>
+
+        <div id="payment-message" class="payment-message" role="alert" hidden></div>
+      </section>
+
+      <!-- ============ RESUMO + ESCASSEZ + GARANTIA + CTA ============ -->
+      <section class="card checkout-card">
+        <div id="order-summary" class="order-summary"><!-- via JS --></div>
+        <div class="summary-total">
+          <span data-i18n="totalToday">Total a pagar hoje</span>
+          <span id="summary-total">—</span>
+        </div>
+
+        <div class="lastday" id="lastday-banner" hidden></div>
+
+        <div class="scarcity">
+          <div class="scarcity-top">
+            <span>🔥 <strong id="scarcity-count">—</strong></span>
+            <span class="scarcity-pct" id="scarcity-pct"></span>
+          </div>
+          <div class="scarcity-track"><div class="scarcity-fill" id="scarcity-fill"></div></div>
+        </div>
+
+        <button id="pay-button" class="pay-button" type="submit" form="customer-form" disabled>
+          <span id="pay-button-text" data-i18n="payButtonInitial">QUERO AS MINHAS RECEITAS</span>
+          <span id="pay-check">🔒</span>
+          <span id="pay-spinner" class="spinner" hidden></span>
+        </button>
+
+        <div class="trust">
+          <span data-i18n="trust">🔒 Pagamento seguro · Protegido por</span> <strong>stripe</strong>
+        </div>
+        <div class="digital-note" data-i18n="digitalNote">📱 Produto 100% digital · acesso imediato após a compra</div>
+      </section>
+
+      <!-- ============ DEPOIMENTOS (no fim de tudo) ============ -->
+      <section class="card testi-card" id="testimonials-card" hidden>
+        <h2 class="section-title" data-i18n="testiTitle">Quem já experimentou</h2>
+        <div class="testi-track" id="testimonials"><!-- via JS --></div>
+      </section>
+    </main>
+
+    <script>window.__I18N__={"exclusiveFlag":"🇵🇹 Exclusivo para Portugal BLACK FRIDAY","topOffer":"🔥 DESCONTO DE INÍCIO DE MÊS, {date} · {pct}% DE DESCONTO ATÉ ÀS 23H59"};(function(){var t=window.__I18N__;document.querySelectorAll('[data-i18n]').forEach(function(e){var k=e.getAttribute('data-i18n');if(t[k]!=null)e.textContent=t[k];});document.querySelectorAll('[data-i18n-ph]').forEach(function(e){var k=e.getAttribute('data-i18n-ph');if(t[k]!=null)e.setAttribute('placeholder',t[k]);});})();</script>
+    <script src="/checkout.js"></script>
+  </body>
+</html>
