@@ -148,9 +148,13 @@ const config = {
     },
 
     testimonials: [
+      // ---- Com depoimento escrito + foto (primeiro) ----
       { name: "Isabel L.", rating: 5, title: "Recomendado a 100%!",
         text: "Adoro estas receitas! Imprimi tudo para ter à mão na cozinha. Simples, saborosas e uso-as sempre. Recomendo muito!",
         image: "/img/depoimento1.webp" },
+      { name: "Carla R.", rating: 5, title: "SEGUI A RECEITA E FICOU ASSIM… 😍",
+        text: "Segui a receitinha e ficou igual à foto! A família adorou.",
+        image: "/img/depoimento05.webp" },
       { name: "Silvia R.", rating: 5, title: "Excecional!",
         text: "Estava com receio de não conseguir por ser tudo digital, mas não é nada complicado. Agora abro as receitas sozinha quando vou cozinhar.",
         image: "/img/depoimento02.webp" },
@@ -163,12 +167,10 @@ const config = {
       { name: "Joana L.", rating: 5, title: "Ótima relação qualidade-preço!",
         text: "Recebi tudo no tablet e adoro! Tão prático de seguir na cozinha. Receitas fáceis e muito boas!",
         image: "/img/depoimento04.webp" },
-      { name: "Carla R.", rating: 5, title: "SEGUI A RECEITA E FICOU ASSIM… 😍",
-        text: "Segui a receitinha e ficou igual à foto! A família adorou.",
-        image: "/img/depoimento05.webp" },
       { name: "Maria J. F.", rating: 5, title: "Adorei",
         text: "Mandei imprimir tudo e encadernar. Agora uso o livro praticamente todos os dias.",
         image: "/img/depoimento6.webp" },
+      // ---- Só foto, sem depoimento escrito (por último) ----
       { image: "/img/depoimento7.webp" },
       { image: "/img/depoimento8.webp" },
     ],
