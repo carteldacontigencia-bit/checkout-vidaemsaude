@@ -140,11 +140,10 @@ const config = {
       countdownMinutes: 15,
       spotsLeft: 23,
       spotsTotal: 60,
-      mbwayDiscountPct: 5,
-      mbwayGift: "oferta surpresa",
+      mbwayDiscountPct: 0,
       couponCode: "BF70",
-      country: "PT",
-      paymentMethods: ["mb_way", "card", "multibanco"],
+      country: "BR",
+      paymentMethods: ["card"],
     },
 
     testimonials: [
